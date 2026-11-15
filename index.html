@@ -25,211 +25,71 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#000;--ink:#f4f1e8;--muted:#a9a69c;--dim:#7c7a73;
-  --gold:#f5b800;--gold-hi:#ffd24d;--gold-lo:#c98f00;
-  --card:#0d0e11;--edge:#1f2127;--edge-gold:rgba(255,210,77,.28);
-  --grad:linear-gradient(180deg,#ffe58a,#ffd24d 55%,#c98f00);
-  --r:18px;--hf:'Space Grotesk',system-ui,sans-serif;--bf:'IBM Plex Sans',system-ui,sans-serif;
-  --ease:cubic-bezier(.2,.8,.2,1);
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);overflow-x:hidden}
-a{color:var(--gold-hi);text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
-h1,h2,h3{font-family:var(--hf);letter-spacing:-.025em;margin:0}
-.gold{color:var(--gold-hi)}
-.ink{color:var(--ink);font-weight:500}
-
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 21px/1 var(--hf);letter-spacing:-.02em}
-.brand img{display:block}
-.nav-links{display:flex;gap:22px;align-items:center}
-.nav-links a:not(.btn){color:var(--muted);text-decoration:none;font-size:15px}
-.nav-links a:not(.btn):hover{color:var(--ink)}
-@media (max-width:640px){.nav-links .hide-s{display:none}}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--hf);text-decoration:none;transition:transform .16s var(--ease),box-shadow .16s var(--ease),border-color .16s}
-.btn-gold{background:var(--grad);color:#000;box-shadow:0 0 0 1px rgba(255,210,77,.35),0 10px 30px -10px rgba(245,184,0,.6),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-gold:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,210,77,.5),0 14px 36px -10px rgba(245,184,0,.75),inset 0 1px 0 rgba(255,255,255,.5)}
-.btn-gold:active{transform:none}
-.btn-ghost{color:var(--ink);border:1px solid var(--edge)}
-.btn-ghost:hover{border-color:var(--edge-gold)}
-.nav .btn{height:40px;padding:0 16px;font-size:15px}
-
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 16px 88px}
-.eyebrow{font:500 13px/1 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin:0 0 20px}
-.hero h1{font-size:clamp(52px,8.4vw,96px);line-height:.96;letter-spacing:-.045em}
-.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:19px;color:var(--muted);max-width:520px;margin:24px 0 32px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px}
-.hint{margin:18px 0 0;font-size:14px;color:var(--dim)}
-.hint a{color:var(--ink);text-underline-offset:3px}
-.hint a:hover{color:var(--gold, #ffd24d)}
-@media (max-width:900px){.hero{grid-template-columns:1fr;gap:28px;padding:28px 16px 64px}}
-
-/* the stamp scales in from 1.6x; keep that decorative overshoot from widening the page on phones */
-.hero{overflow-x:clip}
-.stage{position:relative;aspect-ratio:1/1.05;max-width:460px;width:100%;justify-self:center;perspective:900px}
-.stage::before{content:"";position:absolute;inset:10% 4%;background:radial-gradient(closest-side,rgba(245,184,0,.2),transparent 70%)}
-.env{position:absolute;left:6%;right:6%;bottom:6%;height:50%;animation:arrive 1s var(--ease) both}
-.env .back{position:absolute;inset:0;border-radius:14px;background:#15161a;border:1px solid var(--edge)}
-.env .front{position:absolute;inset:0;border-radius:0 0 14px 14px;background:linear-gradient(160deg,#1e1f24,#101114);clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);z-index:3}
-.env .front::after{content:"you@bmailx.com";position:absolute;left:0;right:0;bottom:16%;text-align:center;font:500 15px/1 var(--hf);color:var(--muted)}
-.flap{position:absolute;left:0;right:0;top:0;height:52%;transform-origin:top center;z-index:4;animation:flap .55s var(--ease) 1.15s both}
-.flap svg{display:block;width:100%;height:100%}
-.letter{position:absolute;left:6%;right:6%;bottom:8%;height:88%;z-index:2;background:#f6f1e3;color:#17150f;border-radius:10px;padding:16px 18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8);animation:rise .85s var(--ease) 1.6s both}
-.letter .from{font:600 13px/1 var(--hf);color:#5d5546}
-.letter .line{height:6px;border-radius:4px;background:#ddd5c2;margin-top:10px}
-.letter .line.s{width:62%}
-.letter .paid{position:absolute;left:18px;right:18px;top:92px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed #cbbf9f;padding-top:10px;font:600 14px/1 var(--hf)}
-.letter .paid b{font-size:22px;color:#8a6300}
-.stamp{position:absolute;right:3%;bottom:2%;width:76px;height:90px;z-index:5;animation:stamp .45s var(--ease) .85s both}
-.coin{position:absolute;left:8%;top:4%;z-index:6;font:700 15px/1 var(--hf);color:#000;background:var(--grad);border-radius:999px;padding:10px 14px;box-shadow:0 8px 24px -8px rgba(245,184,0,.8);animation:pop .45s var(--ease) 2.4s both}
-@keyframes arrive{from{opacity:0;transform:translate(-24%,8%) rotate(-7deg)}to{opacity:1;transform:none}}
-@keyframes stamp{from{opacity:0;transform:scale(1.6) rotate(14deg)}to{opacity:1;transform:rotate(6deg)}}
-@keyframes flap{from{transform:rotateX(0)}60%{opacity:1}to{transform:rotateX(180deg);opacity:0}}
-@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-80%)}}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){
-  .env,.flap,.letter,.stamp,.coin{animation-duration:1ms!important;animation-delay:0s!important}
-  html{scroll-behavior:auto}
-}
-
-section{padding:88px 0;border-top:1px solid #121317}
-.kicker{font:500 13px/1 var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
-h2{font-size:clamp(32px,5vw,52px);line-height:1.04;max-width:760px}
-.sub{color:var(--muted);font-size:18px;max-width:640px;margin:18px 0 0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-@media (max-width:860px){.grid3{grid-template-columns:1fr}}
-.card{position:relative;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);padding:28px 24px 26px}
-.card h3{font-size:22px;margin:18px 0 10px}
-.card p{margin:0;color:var(--muted)}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(245,184,0,.08);border:1px solid var(--edge-gold)}
-.tag{display:inline-block;font:600 11px/1 var(--hf);letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
-.tag.live{background:var(--gold);color:#000}
-.tag.soon{border:1px solid #4a4840;color:var(--muted)}
-.card .tag{position:absolute;top:24px;right:22px}
-.history{margin:40px 0 0;padding:22px 24px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(245,184,0,.07),transparent);border-radius:0 12px 12px 0;color:var(--muted);max-width:760px}
-.history b{color:var(--ink);font-weight:500}
-
-.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-@media (max-width:860px){.split{grid-template-columns:1fr;gap:36px}}
-.inbox{background:var(--card);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden}
-.inbox-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--edge);font:600 14px/1 var(--hf);color:var(--muted)}
-.inbox-h.mid{border-top:1px solid var(--edge)}
-.row{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid #16171b}
-.row:last-child{border-bottom:0}
-.av{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe58a,#c98f00);display:grid;place-items:center;font:700 14px/1 var(--hf);color:#000}
-.av.g{background:#23252b;color:var(--muted)}
-.row b{display:block;font:600 15px/1.3 var(--hf)}
-.row small{color:var(--dim);font-size:13px}
-.amt{font:600 15px/1 var(--hf);color:var(--gold-hi);text-align:right;white-space:nowrap}
-.amt.free{color:var(--muted)}
-.row.req{opacity:.55}
-.example{font:500 11px/1 var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.points{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.points li{display:grid;grid-template-columns:20px 1fr;gap:10px;color:var(--muted)}
-.points li b{color:var(--ink);font-weight:500}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:9px}
-
-.addr{margin-top:44px;display:grid;grid-template-columns:auto 1fr;background:var(--card);border:1px solid var(--edge);border-radius:var(--r);overflow:hidden;max-width:720px}
-.addr .who{padding:28px 32px;border-right:1px solid var(--edge);display:grid;place-items:center;font:700 34px/1 var(--hf);color:var(--gold-hi)}
-.addr ul{list-style:none;margin:0;padding:0}
-.addr li{padding:20px 24px;border-bottom:1px solid var(--edge);font:500 clamp(18px,3.6vw,24px)/1.2 var(--hf);overflow-wrap:anywhere}
-.addr li:last-child{border-bottom:0}
-.addr li span{display:block;font:400 14px/1.4 var(--bf);color:var(--dim);margin-top:6px}
-@media (max-width:560px){.addr{grid-template-columns:1fr}.addr .who{border-right:0;border-bottom:1px solid var(--edge);padding:20px}}
-
-.status{list-style:none;padding:0;margin:40px 0 0;max-width:820px;border-top:1px solid var(--edge)}
-.status li{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--edge);align-items:start}
-.status li .tag{justify-self:start;margin-top:4px}
-.status li p{margin:0;color:var(--muted)}
-.status li p b{color:var(--ink);font-weight:500}
-
-.get{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:40px}
-@media (max-width:980px){.get{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:420px){.get{grid-template-columns:1fr}}
-.get a{display:block;padding:22px 20px;background:var(--card);border:1px solid var(--edge);border-radius:16px;text-decoration:none;color:var(--ink);transition:border-color .16s,transform .16s var(--ease)}
-.get a:hover{border-color:var(--edge-gold);transform:translateY(-2px)}
-.get b{display:block;font:600 18px/1.2 var(--hf)}
-.get span{display:block;color:var(--dim);font-size:14px;margin-top:6px}
-.also{margin-top:20px;color:var(--dim);font-size:14px}
-
-footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-size:14px}
-.foot{display:flex;flex-wrap:wrap;gap:16px 28px;justify-content:space-between;align-items:center}
-.foot nav{display:flex;flex-wrap:wrap;gap:18px}
-.foot nav a{color:var(--muted);text-decoration:none}
-.foot nav a:hover{color:var(--ink)}
-</style>
+<link rel="stylesheet" href="/home.css">
 </head>
 <body>
-<!-- Part of bWalletX strip (shared snippet, same on every bWalletX product site; source: bwalletx-site/brand/part-of-bwalletx.html) -->
-<style>
-.bwx-strip{background:#0a0a0b;border-bottom:1px solid rgba(255,210,77,.16);font:500 13px/1 'IBM Plex Sans',system-ui,-apple-system,sans-serif}
-.bwx-strip a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;color:#cfcabd;text-decoration:none;letter-spacing:.01em}
-.bwx-strip svg{width:12px;height:16px;flex:none;display:block}
-.bwx-strip b{color:#ffd24d;font-weight:600}
-.bwx-strip .bwx-go{color:#7c7a73;transition:transform .16s cubic-bezier(.2,.8,.2,1),color .16s}
-.bwx-strip a:hover{color:#f4f1e8}
-.bwx-strip a:hover .bwx-go{color:#ffd24d;transform:translateX(2px)}
-.bwx-strip a:focus-visible{outline:2px solid #ffd24d;outline-offset:-4px;border-radius:8px}
-@media (prefers-reduced-motion:reduce){.bwx-strip .bwx-go{transition:none}}
-</style>
-<aside class="bwx-strip" aria-label="bWalletX"><a href="https://bwalletx.com"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><defs><linearGradient id="bwx-g" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="105"><stop offset="0" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFD24D"/><stop offset="1" stop-color="#C98F00"/></linearGradient><mask id="bwx-m"><rect width="140" height="140" fill="#fff"/><circle cx="60" cy="72" r="15" fill="#000"/></mask></defs><g fill="url(#bwx-g)" mask="url(#bwx-m)"><polygon points="45,12 45,76 27,76 27,30"/><circle cx="60" cy="72" r="33"/></g></svg><span>Part of <b>bWalletX</b></span><span class="bwx-go" aria-hidden="true">&rarr;</span></a></aside>
-<!-- /Part of bWalletX strip -->
-<header class="wrap nav">
-  <a class="brand" href="/" aria-label="bMailX home"><img src="/logo.svg" alt="" width="22" height="30"><span>bMail<span class="gold">X</span></span></a>
-  <nav class="nav-links" aria-label="Main">
-    <a class="hide-s" href="#how">How it works</a>
-    <a class="hide-s" href="#status">Status</a>
-    <span data-bwx-connect></span>
-  </nav>
-</header>
+<aside class="xs-strip" aria-label="bWalletX"><a href="https://bwalletx.com/"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><defs><linearGradient id="xs-sg" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="105"><stop offset="0" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFD24D"/><stop offset="1" stop-color="#C98F00"/></linearGradient></defs><path fill="url(#xs-sg)" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span>Part of <b>bWalletX</b></span><span class="xs-go" aria-hidden="true">&rarr;</span></a></aside>
 
 <main>
-<div class="wrap hero">
-  <div>
-    <p class="eyebrow">bMailX · inside bWalletX</p>
-    <h1>Email<br>that <span>pays.</span></h1>
-    <p class="lede">Send money, proof and sealed letters the way you send a letter: sealed, private, straight from you to them. No bank in between.</p>
-    <div class="ctas">
-      <a class="btn btn-gold" href="https://bwalletx.com/get">Get bWalletX</a>
-      <a class="btn btn-ghost" href="https://web.bwalletx.com/m/bmail">Open bMail</a>
-      <a class="btn btn-ghost" href="https://www.bchatx.com/s/bmail">Open the bMail Room</a>
-    </div>
-    <p class="hint">Claim a name in bWalletX and <span class="ink">you@bmailx.com</span> is yours too. Already have bWalletX? <a href="https://web.bwalletx.com/m/bmail">Open bMail in your browser</a> and unlock your wallet.</p>
-  </div>
+<section class="xs-top rx-mail" id="top" aria-labelledby="xs-h1">
+  <header class="xs-wrap xs-nav"><a class="xs-brand" href="/" aria-label="bMailX home"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span><span class="xs-sr">b</span><span class="xs-nm">Mail</span><i>X</i></span></a><nav class="xs-links" aria-label="Main"><a class="xs-hs" href="#how">How it works</a><a class="xs-hs" href="#status">Status</a><span data-bwx-connect></span></nav></header>
 
-  <div class="stage" role="img" aria-label="A sealed letter arrives with a 1 cent stamp, opens, and shows the stamp paid to you.">
-    <div class="env">
-      <div class="back"></div>
-      <div class="letter">
-        <div class="from">From $alice · sealed for you</div>
-        <div class="line"></div><div class="line"></div><div class="line s"></div>
-        <div class="paid"><span>Stamp paid to you</span><b>1¢</b></div>
+  <div class="mx-art" role="img" aria-label="A sealed letter rises out of its envelope with a 1 cent stamp paid to you.">
+    <div class="mx-box">
+      <div class="mx-glow"></div>
+      <div class="mx-beam"></div>
+      <div class="mx-env">
+        <div class="mx-back"></div>
+        <svg class="mx-flap" viewBox="0 0 340 96" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mx-fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1b1c21"/><stop offset="1" stop-color="#2b2a26"/></linearGradient></defs><path d="M2 96 L170 4 L338 96 Z" fill="url(#mx-fl)" stroke="rgba(255,210,77,.55)" stroke-width="1.2"/></svg>
+        <div class="mx-letter">
+          <div class="from">From $alice · sealed for you</div>
+          <div class="line"></div><div class="line"></div><div class="line s"></div>
+          <div class="paid"><span>Stamp paid to you</span><b>1¢</b></div>
+        </div>
+        <div class="mx-front"><span>you@bmailx.com</span></div>
+        <svg class="mx-seal" viewBox="0 0 60 60" aria-hidden="true"><defs><radialGradient id="mx-sl" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffe58a"/><stop offset=".55" stop-color="#f5b800"/><stop offset="1" stop-color="#8a6300"/></radialGradient></defs><path d="M30 2c4 0 5 3 9 4s6-1 9 2 0 6 2 9 5 4 5 9-3 5-4 9 1 6-2 9-6 0-9 2-4 5-9 5-5-3-9-4-6 1-9-2 0-6-2-9-5-4-5-9 3-5 4-9-1-6 2-9 6 0 9-2 4-5 9-5Z" fill="url(#mx-sl)"/><circle cx="30" cy="30" r="17" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="1.4"/><g transform="translate(19.5 15.5) scale(.29)"><path fill="#1a1405" fill-opacity=".85" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z" transform="translate(-23 -8)"/></g></svg>
       </div>
-      <div class="front"></div>
-      <div class="flap"><svg viewBox="0 0 100 52" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 H100 L50 50 Z" fill="#24252b" stroke="#33353d" stroke-width=".5"/></svg></div>
+      <svg class="mx-stamp" viewBox="0 0 84 100" aria-hidden="true">
+        <defs><linearGradient id="mx-sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".6" stop-color="#ffd24d"/><stop offset="1" stop-color="#c98f00"/></linearGradient></defs>
+        <rect x="2" y="2" width="80" height="96" rx="4" fill="url(#mx-sg)" stroke="#000" stroke-width="3" stroke-dasharray="4 4"/>
+        <rect x="10" y="10" width="64" height="80" rx="2" fill="none" stroke="#000" stroke-opacity=".35"/>
+        <text x="42" y="56" text-anchor="middle" font-family="Space Grotesk,system-ui" font-weight="700" font-size="30" fill="#000">1¢</text>
+        <text x="42" y="78" text-anchor="middle" font-family="Space Grotesk,system-ui" font-weight="600" font-size="9.5" letter-spacing="1.4" fill="#000">PENNY POST</text>
+      </svg>
+      <div class="mx-coin">+1¢ received</div>
     </div>
-    <svg class="stamp" viewBox="0 0 84 100" aria-hidden="true">
-      <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset=".6" stop-color="#ffd24d"/><stop offset="1" stop-color="#c98f00"/></linearGradient></defs>
-      <rect x="2" y="2" width="80" height="96" rx="4" fill="url(#sg)" stroke="#000" stroke-width="3" stroke-dasharray="4 4"/>
-      <rect x="10" y="10" width="64" height="80" rx="2" fill="none" stroke="#000" stroke-opacity=".35"/>
-      <text x="42" y="56" text-anchor="middle" font-family="Space Grotesk,system-ui" font-weight="700" font-size="30" fill="#000">1¢</text>
-      <text x="42" y="78" text-anchor="middle" font-family="Space Grotesk,system-ui" font-weight="600" font-size="9.5" letter-spacing="1.4" fill="#000">PENNY POST</text>
-    </svg>
-    <div class="coin">+1¢ received</div>
   </div>
-</div>
 
-<section id="how">
-  <div class="wrap">
-    <p class="kicker">Three things email can't do</p>
-    <h2>A letter that carries <span class="gold">value</span>, not just words.</h2>
+  <div class="xs-wrap xs-in">
+    <p class="xs-eye">Email that pays · inside bWalletX</p>
+    <h1 class="xs-h1" id="xs-h1"><svg class="xs-hb" viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span class="xs-sr">b</span><span class="xs-nm rx-g">MailX</span></h1>
+    <p class="xs-lede">Send money, proof and sealed letters the way you send a letter: sealed, private, straight from you to them. No bank in between.</p>
+    <div class="xs-ctas"><a class="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a><a class="xs-btn xs-ghost" href="https://web.bwalletx.com/m/bmail">Open bMail</a><a class="xs-btn xs-ghost" href="https://www.bchatx.com/s/bmail">Open the bMail Room</a></div>
+    <p class="mx-hint">Claim a name in bWalletX and <b>you@bmailx.com</b> is yours too. Already have bWalletX? <a href="https://web.bwalletx.com/m/bmail">Open bMail in your browser</a> and unlock your wallet.</p>
+  </div>
+  <div class="rx-ghost" aria-hidden="true">MAILX</div>
+</section>
+
+<section class="xs-cfs feats" id="does" aria-roledescription="carousel" aria-labelledby="doesH">
+  <p class="xs-kick" id="doesH">What bMail does</p>
+  <div class="flow" tabindex="0" aria-label="What bMail does. Use the left and right arrow keys.">
+    <button class="arrow prev" type="button" aria-label="Previous">&larr;</button>
+    <button class="arrow next" type="button" aria-label="Next">&rarr;</button>
+  </div>
+  <div class="info" aria-live="polite">
+    <h2 class="info-t"></h2>
+    <p class="info-l"></p>
+    <div class="info-m"></div>
+    <div class="info-acts"><a class="xs-btn xs-gold info-go" href="https://web.bwalletx.com/m/bmail">Open bMail</a></div>
+    <p class="info-n" data-count></p>
+    <p class="info-more"><a href="#status">What works today, and what's next</a></p>
+  </div>
+  <noscript><p class="info-l">Money in the letter · Proof · Sealed letters · Set a price to reach you · One name, two addresses · Agreements</p></noscript>
+</section>
+
+<section class="xs-sec" id="how" aria-labelledby="howH">
+  <div class="xs-wrap">
+    <div class="xs-cat"><p class="xs-eye">Three things email can't do</p><h2 id="howH">A letter that carries <i>value</i>, not just words.</h2></div>
     <div class="grid3">
       <article class="card">
         <span class="tag live">Live</span>
@@ -254,12 +114,10 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
   </div>
 </section>
 
-<section id="spam">
-  <div class="wrap split">
+<section class="xs-sec" id="spam" aria-labelledby="spamH">
+  <div class="xs-wrap split">
     <div>
-      <p class="kicker">Spam pays you</p>
-      <h2>Set a price to reach you.</h2>
-      <p class="sub">Strangers pay your price to land in your inbox, and the stamp is yours to keep. Friends always get in free.</p>
+      <div class="xs-cat"><p class="xs-eye">Spam pays you</p><h2 id="spamH">Set a price to <i>reach you.</i></h2><p class="xs-sub">Strangers pay your price to land in your inbox, and the stamp is yours to keep. Friends always get in free.</p></div>
       <ul class="points">
         <li><span class="dot"></span><span><b>Penny post to start.</b> Everyone begins at 1¢. Raise it whenever you like.</span></li>
         <li><span class="dot"></span><span><b>Friends free, on top.</b> People you know skip the stamp and sit at the top.</span></li>
@@ -279,11 +137,9 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
   </div>
 </section>
 
-<section id="addresses">
-  <div class="wrap">
-    <p class="kicker">One name, two addresses</p>
-    <h2>Claim one name. Get both.</h2>
-    <p class="sub">Your bWalletX name works at both addresses: same wallet, same key, same badge. Pay either one and it lands in the same place.</p>
+<section class="xs-sec" id="addresses" aria-labelledby="addrH">
+  <div class="xs-wrap">
+    <div class="xs-cat"><p class="xs-eye">One name, two addresses</p><h2 id="addrH">Claim one name. <i>Get both.</i></h2><p class="xs-sub">Your bWalletX name works at both addresses: same wallet, same key, same badge. Pay either one and it lands in the same place.</p></div>
     <div class="addr">
       <div class="who">$you</div>
       <ul>
@@ -294,11 +150,9 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
   </div>
 </section>
 
-<section id="status">
-  <div class="wrap">
-    <p class="kicker">Status</p>
-    <h2>What works today, and what's next.</h2>
-    <p class="sub">Items move to Live when you can use them.</p>
+<section class="xs-sec" id="status" aria-labelledby="statusH">
+  <div class="xs-wrap">
+    <div class="xs-cat"><p class="xs-eye">Status</p><h2 id="statusH">What works today, and <i>what's next.</i></h2><p class="xs-sub">Items move to Live when you can use them.</p></div>
     <ul class="status">
       <li><span class="tag live">Live</span><p><b>name@bmailx.com takes payments</b> from any paymail wallet, into the same wallet as name@bwalletx.com.</p></li>
       <li><span class="tag live">Live</span><p><b>Sealed letters in bMail</b>, inside bWalletX. Only you and the person you write to can open them.</p></li>
@@ -313,18 +167,18 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
   </div>
 </section>
 
-<section id="get">
-  <div class="wrap">
-    <p class="kicker">Get it</p>
-    <h2>bMail lives inside bWalletX.</h2>
-    <p class="sub">Get the wallet, claim your name, and your bmailx.com address comes with it.</p>
-    <p><a class="btn btn-gold" href="https://bwalletx.com/get">Get bWalletX</a></p>
+<section class="xs-sec" id="get" aria-labelledby="getH">
+  <div class="xs-wrap">
+    <div class="xs-cat"><p class="xs-eye">Get it</p><h2 id="getH">bMail lives inside <i>bWalletX.</i></h2><p class="xs-sub">Get the wallet, claim your name, and your bmailx.com address comes with it.</p></div>
     <div class="get">
-      <a href="https://web.bwalletx.com/m/bmail"><b>Web</b><span>Open bMail in your browser</span></a>
-      <a href="https://bwalletx.com/iphone"><b>iPhone</b><span>Web app or TestFlight</span></a>
-      <a href="https://bwalletx.com/android"><b>Android</b><span>APK or Play testing</span></a>
-      <a href="https://desktop.bwalletx.com"><b>Desktop</b><span>The full-screen wallet</span></a>
-      <a href="https://bwalletx.com/extension"><b>Chrome</b><span>Browser extension</span></a>
+      <a class="get-main" href="https://bwalletx.com/get"><img src="/logo.svg" alt="" width="34" height="34"><span><b>Get bWalletX</b></span><span aria-hidden="true">&rarr;</span></a>
+      <div class="get-5">
+        <a href="https://web.bwalletx.com/m/bmail"><b>Web</b><small>Open bMail in your browser</small></a>
+        <a href="https://bwalletx.com/iphone"><b>iPhone</b><small>Web app or TestFlight</small></a>
+        <a href="https://bwalletx.com/android"><b>Android</b><small>APK or Play testing</small></a>
+        <a href="https://desktop.bwalletx.com"><b>Desktop</b><small>The full-screen wallet</small></a>
+        <a href="https://bwalletx.com/extension"><b>Chrome</b><small>Browser extension</small></a>
+      </div>
     </div>
     <p class="also">Beta links: <a href="https://testflight.apple.com/join/1TTnQNKm">iPhone TestFlight</a> · <a href="https://play.google.com/apps/internaltest/4701646815257978169">Android Play testing</a> · <a href="https://bwalletx.com/get">all downloads</a></p>
   </div>
@@ -332,8 +186,8 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a class="brand" href="/"><img src="/logo.svg" alt="" width="18" height="24"><span>bMail<span class="gold">X</span></span></a>
+  <div class="xs-wrap foot">
+    <a class="xs-brand" href="/" aria-label="bMailX home"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span><span class="xs-sr">b</span><span class="xs-nm">Mail</span><i>X</i></span></a>
     <nav aria-label="Footer">
       <a href="https://bwalletx.com/b-family">Part of the bWalletX family</a>
       <a href="https://bwalletx.com">bWalletX home</a>
@@ -345,6 +199,7 @@ footer{border-top:1px solid #121317;padding:40px 0 56px;color:var(--dim);font-si
     <span>By The Bitcoin Corporation Ltd.</span>
   </div>
 </footer>
+<script src="/home.js" defer></script>
 <script src="https://unpkg.com/@bwalletx/connect@0.5.0/dist/bwalletx-connect.global.js" integrity="sha384-1XiN/accJppMI7qXUHzNrUAdUWIotONkjNy7rZBrwcvPxDCFk1yC83JY2c4LZ8gg" crossorigin="anonymous"></script>
 <script src="/bwx-connect.js"></script>
 </body>
