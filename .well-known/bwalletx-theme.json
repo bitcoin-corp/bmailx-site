@@ -2,10 +2,10 @@
   "v": 2,
   "name": "bMailX",
   "mode": "dark",
-  "accent": "#F5B800",
-  "accentHi": "#FFD24D",
+  "accent": "#F25F5C",
+  "accentHi": "#FFC2B8",
   "bg": "#000000",
-  "surface": "#0D0E11",
-  "text": "#F4F1E8",
-  "logo": "/logo.svg"
+  "surface": "#111214",
+  "text": "#F5F3EE",
+  "logo": "/favicon-2.svg"
 }
