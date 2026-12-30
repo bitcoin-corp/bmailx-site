@@ -26,15 +26,43 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/home.css">
+<style>
+/* The top of the page: bofficex-menu/hero/build.py, the same on every app's site. */
+.bh{--c:#f25f5c;--l:#ffc2b8;--k:#210504;--h:'Space Grotesk',system-ui,sans-serif;position:relative;overflow:hidden;isolation:isolate;padding:0;background:#000;border:0;border-bottom:1px solid #1c1d21}
+.bh-in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:36px;align-items:center;max-width:1240px;margin:0 auto;padding:70px 24px 104px;box-sizing:border-box}
+.bh h1{display:flex;align-items:baseline;margin:0;max-width:none;color:var(--c);font:700 clamp(76px,12.4vw,168px)/.86 var(--h);letter-spacing:-.055em;text-transform:none;white-space:nowrap}
+.bh h1 svg{flex:none;width:auto;height:1.07em;margin-right:.03em;translate:0 .1em}
+.bh h1 span{display:block;padding:0 .06em .16em 0;margin-bottom:-.16em;background:linear-gradient(100deg,var(--c) 18%,var(--l) 68%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.bh .bh-line{margin:40px 0 0;max-width:none;color:#f5f3ee;font:700 clamp(32px,3.6vw,46px)/1.04 var(--h);letter-spacing:-.04em}
+.bh .bh-lede{margin:16px 0 28px;max-width:470px;color:#d6d3ca;font-size:18px;line-height:1.6;text-align:left}
+.bh .bh-acts{display:flex;flex-wrap:wrap;gap:12px;margin:0}
+.bh .bh-acts a{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:99px;box-sizing:border-box;color:#fff;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 1px #5b5952;font:700 16px/1 var(--h);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.bh .bh-acts a:hover{background:#1b1c20}.bh .bh-acts a:first-child{color:var(--k);background:var(--c);box-shadow:0 8px 34px -10px var(--c)}.bh .bh-acts a:first-child:hover{background:var(--l)}
+.bh a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.bh .bh-hint{margin:18px 0 0;max-width:470px;color:#b3b0a6;font-size:14.5px;line-height:1.5;text-align:left}.bh .bh-hint a{color:#fff}
+.bh-art{position:relative;isolation:isolate;align-self:end;margin-top:96px;min-width:0}.bh-art>*{position:relative}
+.bh .bh-b{position:absolute;z-index:-1;left:calc(50% + 96px);top:-96px;width:auto;height:980px;color:var(--c)}.bh-art>.bh-s{display:none}
+@media(max-width:1020px){.bh-in{grid-template-columns:minmax(0,1fr);gap:12px;padding:44px 16px 72px}.bh h1{font-size:clamp(48px,24vw,168px)}.bh .bh-line{margin-top:28px}.bh-art{max-width:440px;margin-top:112px}.bh .bh-b{display:none}.bh-art>.bh-s{position:absolute;display:block;z-index:-1;left:0;top:-84px;width:min(100vw,520px);height:auto;color:var(--c)}}
+.brand svg.bh-m,.xs-brand svg.bh-m{width:22px;height:30px;color:#f25f5c}
+.bh .mx-art{position:relative;inset:auto;margin:0 auto;--s:1}@media(max-width:1020px){.bh .mx-art{--s:.8;margin:0}}.xs-brand i{color:#f25f5c}footer .xs-brand svg,footer .xs-brand svg *{fill:#f25f5c;color:#f25f5c}.history{border-color:#f25f5c;background:#120707}.card .ico,.card .ico *{border-color:#5a2524}.xs-cat h2 i,.xs-eye,.card .ico,.history b,.points .dot{color:#f25f5c}.xs-cat h2 i{background:none;-webkit-text-fill-color:#f25f5c}.points .dot{background:#f25f5c}
+</style>
 </head>
 <body>
 <aside class="xs-strip" aria-label="bWalletX"><a href="https://bwalletx.com/"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><defs><linearGradient id="xs-sg" gradientUnits="userSpaceOnUse" x1="0" y1="12" x2="0" y2="105"><stop offset="0" stop-color="#FFE58A"/><stop offset=".55" stop-color="#FFD24D"/><stop offset="1" stop-color="#C98F00"/></linearGradient></defs><path fill="url(#xs-sg)" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span>Part of <b>bWalletX</b></span><span class="xs-go" aria-hidden="true">&rarr;</span></a></aside>
 
 <main>
-<section class="xs-top rx-mail" id="top" aria-labelledby="xs-h1">
-  <header class="xs-wrap xs-nav"><a class="xs-brand" href="/" aria-label="bMailX home"><svg viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span><span class="xs-sr">b</span><span class="xs-nm">Mail</span><i>X</i></span></a><nav class="xs-links" aria-label="Main"><a class="xs-hs" href="#how">How it works</a><a class="xs-hs" href="#status">Status</a><span data-bwx-connect></span></nav></header>
-
-  <div class="mx-art" role="img" aria-label="A sealed letter rises out of its envelope with a 1 cent stamp paid to you.">
+<header class="xs-wrap xs-nav"><a class="xs-brand" href="/" aria-label="bMailX home"><svg class="bh-m" viewBox="27 12 66 93" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg><span><span class="xs-sr">b</span><span class="xs-nm">Mail</span><i>X</i></span></a><nav class="xs-links" aria-label="Main"><a class="xs-hs" href="#how">How it works</a><a class="xs-hs" href="#status">Status</a><span data-bwx-connect></span></nav></header>
+<section class="bh" id="top">
+  <svg class="bh-b" viewBox="27 12 66 93" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg>
+  <div class="bh-in">
+    <div>
+      <h1 aria-label="bMailX"><svg viewBox="27 12 66 93" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg><span>MailX</span></h1>
+      <p class="bh-line">Email that pays.<br>Sealed like a letter.</p>
+      <p class="bh-lede">Send money, proof and sealed letters the way you send a letter: sealed, private, straight from you to them. No bank in between.</p>
+      <div class="bh-acts"><a href="https://bwalletx.com/get">Get bWalletX</a><a href="https://web.bwalletx.com/m/bmail">Open bMail</a><a href="https://www.bchatx.com/s/bmail">Open the bMail Room</a></div>
+      <p class="bh-hint">Claim a name in bWalletX and <b>you@bmailx.com</b> is yours too. Already have bWalletX? <a href="https://web.bwalletx.com/m/bmail">Open bMail in your browser</a> and unlock your wallet.</p>
+    </div>
+    <div class="bh-art"><svg class="bh-s" viewBox="27 12 66 93" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M45 12V42.6A33 33 0 1 1 27 72V30ZM60 57a15 15 0 1 0 0 30a15 15 0 0 0 0-30Z"/></svg><div class="mx-art" role="img" aria-label="A sealed letter rises out of its envelope with a 1 cent stamp paid to you.">
     <div class="mx-box">
       <div class="mx-glow"></div>
       <div class="mx-beam"></div>
@@ -58,34 +86,11 @@
       </svg>
       <div class="mx-coin">+1¢ received</div>
     </div>
+  </div></div>
   </div>
-
-  <div class="xs-wrap xs-in">
-    <p class="xs-eye">Email that pays · inside bWalletX</p>
-    <h1 class="xs-h1" id="xs-h1"><svg class="xs-hb" viewBox="23 8 74 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M45 12V72H27V30Z M27 72a33 33 0 1 1 66 0a33 33 0 1 1-66 0Z M45 72a15 15 0 1 0 30 0a15 15 0 1 0-30 0Z"/></svg><span class="xs-sr">b</span><span class="xs-nm rx-g">MailX</span></h1>
-    <p class="xs-lede">Send money, proof and sealed letters the way you send a letter: sealed, private, straight from you to them. No bank in between.</p>
-    <div class="xs-ctas"><a class="xs-btn xs-gold" href="https://bwalletx.com/get">Get bWalletX</a><a class="xs-btn xs-ghost" href="https://web.bwalletx.com/m/bmail">Open bMail</a><a class="xs-btn xs-ghost" href="https://www.bchatx.com/s/bmail">Open the bMail Room</a></div>
-    <p class="mx-hint">Claim a name in bWalletX and <b>you@bmailx.com</b> is yours too. Already have bWalletX? <a href="https://web.bwalletx.com/m/bmail">Open bMail in your browser</a> and unlock your wallet.</p>
-  </div>
-  <div class="rx-ghost" aria-hidden="true">MAILX</div>
 </section>
 
-<section class="xs-cfs feats" id="does" aria-roledescription="carousel" aria-labelledby="doesH">
-  <p class="xs-kick" id="doesH">What bMail does</p>
-  <div class="flow" tabindex="0" aria-label="What bMail does. Use the left and right arrow keys.">
-    <button class="arrow prev" type="button" aria-label="Previous">&larr;</button>
-    <button class="arrow next" type="button" aria-label="Next">&rarr;</button>
-  </div>
-  <div class="info" aria-live="polite">
-    <h2 class="info-t"></h2>
-    <p class="info-l"></p>
-    <div class="info-m"></div>
-    <div class="info-acts"><a class="xs-btn xs-gold info-go" href="https://web.bwalletx.com/m/bmail">Open bMail</a></div>
-    <p class="info-n" data-count></p>
-    <p class="info-more"><a href="#status">What works today, and what's next</a></p>
-  </div>
-  <noscript><p class="info-l">Money in the letter · Proof · Sealed letters · Set a price to reach you · One name, two addresses · Agreements</p></noscript>
-</section>
+
 
 <section class="xs-sec" id="how" aria-labelledby="howH">
   <div class="xs-wrap">
